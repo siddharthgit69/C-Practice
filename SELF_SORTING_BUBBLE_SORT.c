@@ -35,5 +35,5 @@ int main(){
         }
     }
     printf("Element Not Found");
-    return 0;
+    
 }
