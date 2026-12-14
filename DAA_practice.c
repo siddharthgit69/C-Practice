@@ -1,35 +1,65 @@
 #include <stdio.h>
 
-int binary_sort(int arr[] , int high , int low , int key){
-    if(low > high ){
-        return -1;
-    }
-    int mid = (low + high)/2;
+void MaxMin(int A[], int low, int high, int *max, int *min)
+{
+    int mid;
+    int max1, min1, max2, min2;
 
-    if(arr[mid] == key){
-        return mid;
+
+    if (low == high)
+    {
+        *max = *min = A[low];
+        return;
     }
-    else if(key < arr[mid]){
-        return binary_sort(arr , low , mid-1 , key);
+
+
+    if (high == low + 1)
+    {
+        if (A[low] > A[high])
+        {
+            *max = A[low];
+            *min = A[high];
+        }
+        else
+        {
+            *max = A[high];
+            *min = A[low];
+        }
+        return;
     }
-    else{
-        return binary_sort(arr , mid+1 , high , key);
-    }
+
+
+    mid = (low + high) / 2;
+
+
+    MaxMin(A, low, mid, &max1, &min1);
+
+
+    MaxMin(A, mid + 1, high, &max2, &min2);
+
+
+    *max = (max1 > max2) ? max1 : max2;
+    *min = (min1 < min2) ? min1 : min2;
 }
 
-int main(){
-    int arr[] = {1,2,3,4,5,6,7,8,9};
-    int key;
-    printf("Please Enter Element To serch for: ");
-    scanf("%d", &key);
+int main()
+{
+    int A[100], n, i;
+    int max, min;
 
-    int result = binary_sort(arr , 9 , 0 , key);
+    printf("Enter the number of elements: ");
+    scanf("%d", &n);
 
-    if(result == -1 ){
-        printf("Element not Found");
+    printf("Enter array elements: ");
+    for (i = 0; i < n; i++)
+    {
+        scanf("%d", &A[i]);
     }
-    else{
-        printf("Element Found At Position: %d",result+1);
-    }
+
+    MaxMin(A, 0, n - 1, &max, &min);
+
+    printf("Maximum element = %d\n", max);
+    printf("Minimum element = %d\n", min);
+
     return 0;
 }
